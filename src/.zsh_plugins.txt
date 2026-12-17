@@ -1,0 +1,5 @@
+ohmyzsh/ohmyzsh path:plugins/git
+ohmyzsh/ohmyzsh path:plugins/sudo
+zsh-users/zsh-autosuggestions
+zsh-users/zsh-syntax-highlighting
+Aloxaf/fzf-tab
