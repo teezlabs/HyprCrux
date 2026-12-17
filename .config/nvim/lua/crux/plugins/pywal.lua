@@ -1,3 +1,0 @@
-return {
-  "alphatechnolog/pywal.nvim"
-}
