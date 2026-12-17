@@ -2,7 +2,7 @@
 plugins = ["scratchpads"]
 
 [scratchpads.term]
-animation = "fromTop"
+animation = "fromBottom"
 command = "kitty --class kitty-dropterm"
 class = "kitty-dropterm"
 size = "60% 30%"

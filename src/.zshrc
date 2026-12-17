@@ -1,141 +1,81 @@
-fastfetch --logo ~/.config/fastfetch/lambda.txt
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
+export PATH="$HOME/.npm-global/bin:$PATH"
+export PATH="/usr/bin:$PATH"
+autoload -Uz compinit && compinit
 
-# Path to your oh-my-zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
+# Install antidote if not present
+[[ -d ~/.antidote ]] || git clone --depth=1 https://github.com/mattmc3/antidote.git ~/.antidote
+source ~/.antidote/antidote.zsh
+antidote load
+setopt autocd
 
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time oh-my-zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-#ZSH_THEME="powerlevel10k/powerlevel10k"
+# Drift Terminal Screensaver
+#export DRIFT_TIMEOUT=500   # seconds of inactivity (default: 120)
+#eval "$(drift shell-init zsh)"
 
-# Set list of themes to pick from when loading at random
-# Setting this variable when ZSH_THEME=random will cause zsh to load
-# a theme from this variable instead of looking in $ZSH/themes/
-# If set to an empty array, this variable will have no effect.
-# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
 
-# Uncomment the following line to use case-sensitive completion.
-# CASE_SENSITIVE="true"
+# Starship prompt
+eval "$(starship init zsh)"
 
-# Uncomment the following line to use hyphen-insensitive completion.
-# Case-sensitive completion must be off. _ and - will be interchangeable.
-# HYPHEN_INSENSITIVE="true"
+# Tools
+eval "$(fzf --zsh)"
+eval "$(zoxide init zsh)"
 
-# Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
-# zstyle ':omz:update' mode auto      # update automatically without asking
-# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
+# History
+HISTSIZE=10000
+SAVEHIST=10000
+HISTFILE=~/.zsh_history
+setopt SHARE_HISTORY HIST_IGNORE_DUPS
 
-# Uncomment the following line to change how often to auto-update (in days).
-# zstyle ':omz:update' frequency 13
-
-# Uncomment the following line if pasting URLs and other text is messed up.
-# DISABLE_MAGIC_FUNCTIONS="true"
-
-# Uncomment the following line to disable colors in ls.
-# DISABLE_LS_COLORS="true"
-
-# Uncomment the following line to disable auto-setting terminal title.
-# DISABLE_AUTO_TITLE="true"
-
-# Uncomment the following line to enable command auto-correction.
- ENABLE_CORRECTION="false"
-
-# Uncomment the following line to display red dots whilst waiting for completion.
-# You can also set it to another string to have that shown instead of the default red dots.
-# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
-# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-# COMPLETION_WAITING_DOTS="true"
-
-# Uncomment the following line if you want to disable marking untracked files
-# under VCS as dirty. This makes repository status check for large repositories
-# much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
-
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# You can set one of the optional three formats:
-# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-# or set a custom format using the strftime function format specifications,
-# see 'man strftime' for details.
-# HIST_STAMPS="mm/dd/yyyy"
-
-# Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
-
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-syntax-highlighting zsh-autosuggestions sudo zsh-interactive-cd fzf-tab)
-
-source $ZSH/oh-my-zsh.sh
-
-# User configuration
-
-# export MANPATH="/usr/local/man:$MANPATH"
-
-# You may need to manually set your language environment
-# export LANG=en_US.UTF-8
-
-# Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='mvim'
-# fi
-
-# Compilation flags
-# export ARCHFLAGS="-arch x86_64"
-
-# Set personal aliases, overriding those provided by oh-my-zsh libs,
-# plugins, and themes. Aliases can be placed here, though oh-my-zsh
-# users are encouraged to define aliases within the ZSH_CUSTOM folder.
-# For a full list of active aliases, run `alias`.
-#
-# Example aliases
-# alias zshconfig="mate ~/.zshrc"
-# alias ohmyzsh="mate ~/.oh-my-zsh"
+# Aliases
 alias yeet="sudo pacman -R"
-alias Yeet="sudo pacman -Rns"
-alias goodnight="sudo shutdown now"
+alias Yeet="sudo pacman -Rcns"
+alias gn="sudo shutdown now"
 alias gpush="git push -u origin main"
 alias gpull="git pull"
 alias gc="git commit -m"
-alias gclone="git clone"
 alias nogaps="hyprctl keyword general:gaps_in 0 && hyprctl keyword general:gaps_out 0"
 alias pls="sudo "
 alias install="sudo pacman -S "
 alias s="yay -S"
 alias S="yay"
-alias rain="kitty --session ~/rain.conf"
-alias ff="fastfetch --logo /home/teez/lamba.txt"
-alias cat='bat'
+alias ff="fastfetch"
+#alias cat='bat'
 alias ls='eza --icons'
 
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-eval "$(starship init zsh)"
+# Functions
+gclone() { git clone "https://github.com/$1"; }
 
-eval "$(fzf --zsh)"
-eval "$(zoxide init zsh)"
-export PATH=$PATH:/home/crux/.spicetify
-export PATH="$PATH:/home/teez/.local/bin"
-
-
-# quick backup of a file
 function bak() {
     cp "$1" "$1.bak"
     echo "Backed up $1 to $1.bak"
-  }
+}
+
+repo() {
+  local repo
+  repo=$(gh repo list --limit 100 --json nameWithOwner -q '.[].nameWithOwner' | fzf --prompt="Clone repo: ")
+  [[ -z "$repo" ]] && return
+  gh repo clone "$repo" -- --recurse-submodules
+}
 
 function mkcd() {
     mkdir -p "$1" && cd "$1"
 }
+
+# Misc
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+export PATH="$PATH:$HOME/.local/bin"
+export EDITOR=nvim
+export VISUAL=nvim
+
+fastfetch
+
+
+
+
+
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"

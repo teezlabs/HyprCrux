@@ -1,0 +1,119 @@
+# Matugen template: yazi file manager theme from wallpaper
+
+[mode]
+normal_main = { fg = "#59192b", bg = "#ffb1bf", bold = true }
+normal_alt  = { fg = "#ffb1bf", bg = "reset" }
+select_main = { fg = "#1c361c", bg = "#b0cfaa", bold = true }
+select_alt  = { fg = "#b0cfaa", bg = "reset" }
+unset_main  = { fg = "#00382a", bg = "#93d4ba", bold = true }
+unset_alt   = { fg = "#93d4ba", bg = "reset" }
+
+[status]
+overall = { fg = "reset", bg = "reset" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+perm_type  = { fg = "#ffb1bf", bold = true }
+perm_read  = { fg = "#93d4ba" }
+perm_write = { fg = "#b0cfaa" }
+perm_exec  = { fg = "#ffb4ab" }
+perm_sep   = { fg = "#899482" }
+
+progress_label  = { fg = "#dfe4d7", bold = true }
+progress_normal = { fg = "#ffb1bf", bg = "reset" }
+progress_error  = { fg = "#ffb4ab", bg = "reset" }
+
+[mgr]
+cwd = { fg = "#ffb1bf", bold = true }
+
+find_keyword  = { fg = "#93d4ba", bold = true, italic = true, underline = true }
+find_position = { fg = "#b0cfaa", bg = "reset", bold = true, italic = true }
+
+marker_copied   = { fg = "#ffb1bf", bg = "#ffb1bf" }
+marker_cut      = { fg = "#ffb4ab", bg = "#ffb4ab" }
+marker_marked   = { fg = "#b0cfaa", bg = "#b0cfaa" }
+marker_selected = { fg = "#93d4ba", bg = "#93d4ba" }
+
+count_copied   = { fg = "#59192b", bg = "#ffb1bf" }
+count_cut      = { fg = "#690005", bg = "#ffb4ab" }
+count_selected = { fg = "#00382a", bg = "#93d4ba" }
+
+border_symbol = "│"
+border_style  = { fg = "#899482" }
+
+hovered = { bg = "#353b32" }
+
+[indicator]
+parent  = { fg = "#b0cfaa", bold = true }
+current = { fg = "#ffb1bf", bold = true }
+preview = { fg = "#899482", bold = true }
+padding = { open = "", close = " " }
+
+[tabs]
+active   = { fg = "#59192b", bg = "#ffb1bf" }
+inactive = { fg = "#dfe4d7", bg = "#1c2119" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[input]
+border   = { fg = "#ffb1bf" }
+title    = { fg = "#ffb1bf" }
+value    = { fg = "#dfe4d7" }
+selected = { reversed = true }
+
+[pick]
+border   = { fg = "#ffb1bf" }
+active   = { fg = "#59192b", bg = "#ffb1bf" }
+inactive = { fg = "#dfe4d7" }
+
+[confirm]
+border = { fg = "#ffb1bf" }
+title  = { fg = "#ffb1bf" }
+body   = { fg = "#dfe4d7" }
+list   = { fg = "#dfe4d7" }
+btn_yes = { fg = "#59192b", bg = "#ffb1bf" }
+btn_no  = { fg = "#690005", bg = "#ffb4ab" }
+btn_labels = [ " Yes ", " No " ]
+
+[notify]
+title_info  = { fg = "#ffb1bf" }
+title_warn  = { fg = "#93d4ba" }
+title_error = { fg = "#ffb4ab" }
+
+[help]
+on     = { fg = "#ffb1bf" }
+run    = { fg = "#b0cfaa" }
+desc   = { fg = "#dfe4d7" }
+hovered = { reversed = true }
+footer  = { fg = "#899482" }
+
+[which]
+cols = 3
+mask = { bg = "#1c2119" }
+cand = { fg = "#ffb1bf" }
+rest = { fg = "#899482" }
+desc = { fg = "#dfe4d7" }
+separator = " → "
+separator_style = { fg = "#899482" }
+
+[tasks]
+border  = { fg = "#ffb1bf" }
+title   = { fg = "#ffb1bf" }
+hovered = { reversed = true }
+
+[filetype]
+rules = [
+    { mime = "image/*", fg = "#b0cfaa" },
+    { mime = "{audio,video}/*", fg = "#b0cfaa" },
+    { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#ffb4ab" },
+    { mime = "application/{pdf,doc,rtf}", fg = "#ffb1bf" },
+    { url = "*/", fg = "#b0cfaa", bold = true },
+    { url = "*", fg = "#93d4ba" },
+]
+
+[icon]
+globs = []
+dirs  = []
+files = []
+exts  = []
+conds = []
