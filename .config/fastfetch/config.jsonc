@@ -1,5 +1,12 @@
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "file",
+        "source": "~/.config/fastfetch/lyne.txt",
+        "position": "top",
+        "color": { "1": "blue" },
+        "padding": { "top": 1, "left": 0 }
+    },
     "display": {
         "separator": "|  ",
         "color": {

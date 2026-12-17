@@ -1,14 +1,14 @@
 ![Hyprcrux](https://github.com/xsghetti/dotfiles/assets/150515748/a47a8060-0bdd-45de-8e01-2f907a789b7e)
 
-<h4 align="center">Powered by Noctalia-Shell</h4>
+<h4 align="center">Powered by <a href="https://github.com/teezlabs/crux-shell">crux-shell</a></h4>
 <img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/palette/macchiato.png">
 
 
 
 <div align="center">
     
-![GitHub Repo stars](https://img.shields.io/github/stars/xsghetti/dotfiles?style=for-the-badge&logo=github&color=pink)
-![GitHub commit activity](https://img.shields.io/github/commit-activity/t/xsghetti/hyprcrux?style=for-the-badge&logo=github&color=lightgreen)
+![GitHub Repo stars](https://img.shields.io/github/stars/teezlabs/HyprCrux?style=for-the-badge&logo=github&color=pink)
+![GitHub commit activity](https://img.shields.io/github/commit-activity/t/teezlabs/HyprCrux?style=for-the-badge&logo=github&color=lightgreen)
 ![Static Badge](https://img.shields.io/badge/hypr-crux-lightblue?style=for-the-badge)<br>
 ![](https://dcbadge.limes.pink/api/shield/146459065432801280?theme=clean)
 
@@ -19,7 +19,7 @@
 >  My configs are messy as I'm not a dev, so use at your own risk.
 
 > [!TIP]
-> Brand new install script found [here](https://github.com/xsghetti/hyprcrux-install)!
+> Brand new install script found [here](https://github.com/teezlabs/hyprcrux-install)!
 
 
 ![desktop](https://github.com/user-attachments/assets/49240ca0-72c1-4dbe-9b1a-b5cc1e28e62e)
@@ -35,9 +35,10 @@
 
 ## Depenencies <br>
 >  [hyprland](https://hyprland.org)<br>
->  [noctalia-shell](https://github.com/noctalia-dev/noctalia-shell)
+>  [crux-shell](https://github.com/teezlabs/crux-shell) (AUR: `crux-shell`)
 ## Plugins <br>
 >  [pyprland](https://github.com/hyprland-community/pyprland) <br>
+>  [hyprland-scroll-overview](https://github.com/teezlabs/hyprland-scroll-overview) (via hyprpm) <br>
 
 
 
