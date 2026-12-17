@@ -1,3 +1,6 @@
+-- Hyprland reloads this once hyprpm has loaded the plugin.
+if not (hl.plugin and hl.plugin.scrolloverview) then return end
+
 hl.config({
     plugin = {
         scrolloverview = {

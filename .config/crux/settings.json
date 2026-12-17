@@ -1,0 +1,364 @@
+{
+    "audio": {
+        "preferredMediaPlayer": "",
+        "step": 0.05,
+        "volumeOverdrive": false
+    },
+    "bar": {
+        "autoHide": false,
+        "backgroundOpacity": 0.35000000000000003,
+        "barBackgroundOpacity": 0.65,
+        "borderWidth": 1.5,
+        "contentPadding": 0,
+        "floatMargin": 6,
+        "floating": true,
+        "groupSections": true,
+        "monitors": [],
+        "position": "left",
+        "screenOverrides": [
+            {
+                "enabled": true,
+                "name": "DP-1",
+                "position": "top"
+            },
+            {
+                "enabled": false,
+                "name": "DP-2",
+                "position": "left"
+            },
+            {
+                "enabled": false,
+                "name": "HDMI-A-1",
+                "position": "left"
+            }
+        ],
+        "showBackground": true,
+        "showBorder": false,
+        "thickness": 35,
+        "useSeparateOpacity": true,
+        "widgetSpacing": 3,
+        "widgets": {
+            "center": [
+                {
+                    "id": "Workspaces"
+                }
+            ],
+            "left": [
+                {
+                    "id": "ControlCenter"
+                },
+                {
+                    "id": "Launcher"
+                },
+                {
+                    "id": "Clock"
+                },
+                {
+                    "id": "ClaudeUsage"
+                },
+                {
+                    "id": "NotificationHistory"
+                },
+                {
+                    "id": "Hue"
+                },
+                {
+                    "id": "Wifi"
+                }
+            ],
+            "right": [
+                {
+                    "id": "Updates"
+                },
+                {
+                    "id": "Media"
+                },
+                {
+                    "id": "Tray",
+                    "pinned": [
+                        "discord_status_icon_1",
+                        "steam",
+                        "spotify-client"
+                    ]
+                },
+                {
+                    "id": "Settings"
+                },
+                {
+                    "id": "Sound"
+                },
+                {
+                    "id": "Clipboard"
+                },
+                {
+                    "id": "PowerButton"
+                }
+            ]
+        }
+    },
+    "battery": {
+        "criticalThreshold": 10,
+        "lowThreshold": 20,
+        "showPowerProfile": true
+    },
+    "bluetooth": {
+        "hideUnnamedDevices": true
+    },
+    "brightness": {
+        "enforceMinimum": true,
+        "step": 5
+    },
+    "clipboard": {
+        "historyLimit": 50
+    },
+    "controlCenter": {
+        "plugins": [],
+        "screenshotCommand": "rishot",
+        "shortcuts": [
+            "Screenshot",
+            "Record",
+            "Clipboard",
+            "Wallpaper",
+            "Lock",
+            "Vpn"
+        ],
+        "showWeather": true,
+        "tempUnit": "fahrenheit",
+        "toggles": [
+            "Bluetooth",
+            "Microphone",
+            "NightLight",
+            "DoNotDisturb",
+            "GameMode",
+            "Wifi"
+        ]
+    },
+    "desktopWidgets": {
+        "clockCard": false,
+        "clockDateFormat": "",
+        "clockEnabled": true,
+        "clockFormat": "HH:mm",
+        "clockScale": 0.584,
+        "clockScreen": "DP-2",
+        "clockX": 1679.976,
+        "clockY": 0,
+        "enabled": true,
+        "gridSnap": true,
+        "mediaCard": false,
+        "mediaEnabled": true,
+        "mediaScale": 1,
+        "mediaScreen": "DP-2",
+        "mediaX": 60,
+        "mediaY": 960,
+        "plugins": {},
+        "weatherCard": true,
+        "weatherEnabled": false,
+        "weatherScale": 1,
+        "weatherScreen": "DP-2",
+        "weatherX": -1,
+        "weatherY": -1
+    },
+    "general": {
+        "avatarImage": "",
+        "keepAwake": true,
+        "reverseScroll": false
+    },
+    "hooks": {
+        "colorGeneration": "",
+        "darkModeChange": "",
+        "enabled": true,
+        "screenLock": "",
+        "screenUnlock": "",
+        "session": "",
+        "startup": "",
+        "wallpaperChange": ""
+    },
+    "idle": {
+        "customCommands": "[]",
+        "enabled": true,
+        "fadeDurationSec": 10,
+        "lockCommand": "",
+        "lockTimeoutSec": 600,
+        "resumeScreenOffCommand": "",
+        "resumeSuspendCommand": "",
+        "screenOffCommand": "",
+        "screenOffTimeoutSec": 1800,
+        "suspendCommand": "",
+        "suspendTimeoutSec": 0
+    },
+    "launcher": {
+        "execPrefix": ">",
+        "fuzzyMatch": true,
+        "resultLimit": 30,
+        "searchUrl": "https://duckduckgo.com/?q={}",
+        "sortByMostUsed": true,
+        "sshPrefix": "@",
+        "sshTerminal": "kitty -e",
+        "webPrefix": "?"
+    },
+    "lockKeys": {
+        "hideWhenOff": false,
+        "showCapsLock": true,
+        "showNumLock": true,
+        "showScrollLock": true
+    },
+    "lockScreen": {
+        "blurAmount": 0.45,
+        "clockFormat": "HH:mm",
+        "customWallpaperPath": "",
+        "dateFormat": "dddd MMMM d, yyyy",
+        "dimAmount": 0.25,
+        "gracePeriodSec": 0,
+        "lockoutDurationSec": 30,
+        "maxFailedAttempts": 0,
+        "monitors": [],
+        "showBattery": true,
+        "showMediaControls": true,
+        "showNetwork": true,
+        "showNotifications": true,
+        "showVolume": true,
+        "useCustomWallpaper": false
+    },
+    "nightLight": {
+        "dayTemp": 6400,
+        "enabled": false,
+        "forced": false,
+        "manualSunrise": "06:00",
+        "manualSunset": "19:00",
+        "nightTemp": 5300,
+        "useLocation": false
+    },
+    "notifications": {
+        "backgroundOpacity": 0.94,
+        "criticalUrgencyDurationSec": 0,
+        "doNotDisturb": false,
+        "enabled": true,
+        "historyLimit": 50,
+        "lowUrgencyDurationSec": 3,
+        "maxVisible": 3,
+        "monitors": [],
+        "normalUrgencyDurationSec": 5,
+        "position": "top_right",
+        "respectAppExpireTimeout": true
+    },
+    "osd": {
+        "backgroundOpacity": 0.95,
+        "durationMs": 1400,
+        "enabled": true,
+        "monitors": [],
+        "position": "bottom"
+    },
+    "plugins": {
+        "sources": []
+    },
+    "sessionMenu": {
+        "actionNames": {
+            "Suspend": "Sleep"
+        },
+        "confirmActions": [],
+        "confirmWindowMs": 2500,
+        "customActions": [
+            {
+                "command": "",
+                "confirm": true,
+                "key": "",
+                "label": ""
+            }
+        ],
+        "enabledActions": [
+            "Lock",
+            "Suspend",
+            "Logout",
+            "Reboot",
+            "Shutdown"
+        ]
+    },
+    "systemMonitor": {
+        "cpuCriticalThreshold": 90,
+        "cpuWarningThreshold": 80,
+        "diskCriticalThreshold": 90,
+        "diskWarningThreshold": 80,
+        "memCriticalThreshold": 90,
+        "memWarningThreshold": 80,
+        "refreshInterval": 2000,
+        "tempCriticalThreshold": 90,
+        "tempWarningThreshold": 80
+    },
+    "theme": {
+        "barOpacity": 0.2,
+        "colorScheme": "",
+        "darkMode": true,
+        "errorText": "#690005",
+        "errorTone": "#ffb4ab",
+        "mOnError": "#690005",
+        "mOnPrimary": "#233430",
+        "outline": "#899482",
+        "outlineVariant": "#404a3b",
+        "primary": "#ffb1bf",
+        "primaryContainer": "#753040",
+        "primaryContainerText": "#ffd9de",
+        "primaryText": "#59192b",
+        "surface": "#0f150d",
+        "surfaceContainer": "#1c2119",
+        "surfaceContainerHigh": "#262c23",
+        "surfaceContainerLow": "#181d15",
+        "surfaceText": "#dfe4d7",
+        "surfaceTextMuted": "#bfcab7",
+        "tertiary": "#93d4ba"
+    },
+    "ui": {
+        "clockFormat": "HH:mm",
+        "dateFormat": "ddd MMM dd",
+        "fontFamily": "Departure Mono",
+        "fontScale": 0.9,
+        "monoFontFamily": "Departure Mono"
+    },
+    "updates": {
+        "customCountCmd": "",
+        "customUpdateCmd": "",
+        "hideOnZero": true,
+        "intervalMinutes": 20,
+        "terminalCommand": "kitty -- sh -c \"{}\""
+    },
+    "wallpaper": {
+        "autoCycle": false,
+        "autoCycleMinutes": 1,
+        "autoCycleMode": "random",
+        "autoTheme": true,
+        "closeOnSelect": true,
+        "directory": "/home/teez/.config/wallpapers",
+        "matugenColorIndex": 0,
+        "matugenScheme": "scheme-expressive",
+        "path": "/home/teez/.config/wallpapers/wallhaven-2e2xyx.jpg",
+        "screenOverrides": [],
+        "templates": {
+            "btop": true,
+            "cava": true,
+            "discord": true,
+            "gsettings": false,
+            "gtk": true,
+            "hyprland": true,
+            "kitty": true,
+            "nvim": true,
+            "pywalfox": true,
+            "qt": true,
+            "starship": true,
+            "yazi": true
+        },
+        "transitionDuration": 1300,
+        "transitionEdgeSmoothness": 0.1,
+        "transitionType": [
+            "honeycomb"
+        ],
+        "wallhavenAtLeast": "1920x1080",
+        "wallhavenRatio": "16x9",
+        "wallhavenSfw": true
+    },
+    "windowCorners": {
+        "cutBottomLeft": false,
+        "cutBottomRight": true,
+        "cutTopLeft": true,
+        "cutTopRight": false,
+        "enabled": true
+    }
+}
