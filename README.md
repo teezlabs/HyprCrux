@@ -3,8 +3,6 @@
 <h4 align="center">Powered by <a href="https://github.com/teezlabs/crux-shell">crux-shell</a></h4>
 <img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/palette/macchiato.png">
 
-
-
 <div align="center">
     
 ![GitHub Repo stars](https://img.shields.io/github/stars/teezlabs/HyprCrux?style=for-the-badge&logo=github&color=pink)
@@ -22,16 +20,9 @@
 > Brand new install script found [here](https://github.com/teezlabs/hyprcrux-install)!
 
 
-![desktop](https://github.com/user-attachments/assets/49240ca0-72c1-4dbe-9b1a-b5cc1e28e62e)
-![overview](https://github.com/user-attachments/assets/741c5dc4-70bc-4d5c-8328-0ca5df6fb216)
-![dashboard](https://github.com/user-attachments/assets/7d990e2f-5a1c-4b30-b6e5-6b91d5865af2)
-![wallpaperselect](https://github.com/user-attachments/assets/1329cca1-07f2-4abf-a7ef-7f09018bc6dc)
-
-
-
-
-
-
+![desktop with the bar and calendar](https://raw.githubusercontent.com/teezlabs/crux-shell/main/.github/screenshot.png)
+![wallpaper browser and settings](https://raw.githubusercontent.com/teezlabs/crux-shell/main/.github/screenshot-2.png)
+![weather popup and Control Center](https://raw.githubusercontent.com/teezlabs/crux-shell/main/.github/screenshot-3.png)
 
 ## Depenencies <br>
 >  [hyprland](https://hyprland.org)<br>
@@ -39,12 +30,6 @@
 ## Plugins <br>
 >  [pyprland](https://github.com/hyprland-community/pyprland) <br>
 >  [hyprland-scroll-overview](https://github.com/teezlabs/hyprland-scroll-overview) (via hyprpm) <br>
-
-
-
-
-
-
 
 <table><tr><td>
 <code>D</code><br><code>E</code><br><code>T</code><br><code>A</code><br><code>I</code><br><code>L</code><br><code>S</code><br></td><td><table>
