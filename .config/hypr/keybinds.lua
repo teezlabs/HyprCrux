@@ -148,7 +148,9 @@ hl.bind("XF86AudioPrev",        hl.dsp.exec_cmd("playerctl previous"),          
 
 ----- Quickshell overview -----
 hl.bind("ALT + TAB", function()
-    hl.plugin.scrolloverview.overview("toggle all")
+    if hl.plugin and hl.plugin.scrolloverview then
+        hl.plugin.scrolloverview.overview("toggle all")
+    end
 end)
 
 
@@ -159,6 +161,7 @@ local shiftPressed = {
 }
 
 local function set_scrolling_mode(mode)
+    if not (hl.plugin and hl.plugin.scrolloverview) then return end
     hl.config({
         plugin = {
             scrolloverview = {
