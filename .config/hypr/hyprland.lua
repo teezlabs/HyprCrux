@@ -2,17 +2,26 @@
 ---- MONITORS ----
 ------------------
 
--- hl.monitor({ output = "DP-2", mode = "1920x1080@100", position = "0x250", scale = 1 })
--- hl.monitor({ output = "DP-1", mode = "1920x1080@100", position = "auto",  scale = 1, transform = 3 })
+hl.monitor({ output = "DP-2", mode = "1920x1080@100", position = "0x250", scale = 1 })
+hl.monitor({ output = "DP-1", mode = "1920x1080@100", position = "auto",  scale = 1, transform = 3 })
+pcall(require, "crux-monitors")
 
-hl.monitor({ output = "eDP-1", mode = "1920x1080@144", position = "auto", scale = 1 })
+--hl.monitor({ output = "eDP-1", mode = "1920x1080@144", position = "auto", scale = 1 })
 
-hl.workspace_rule({ workspace = "1", monitor = "eDP-1", persistent = true, layout = "scrolling", default = true })
-hl.workspace_rule({ workspace = "2", monitor = "eDP-1", persistent = true, layout = "scrolling" })
-hl.workspace_rule({ workspace = "3", monitor = "eDP-1", persistent = true })
-hl.workspace_rule({ workspace = "4", monitor = "eDP-1", persistent = true })
-hl.workspace_rule({ workspace = "5", monitor = "eDP-1", persistent = true })
+hl.workspace_rule({ workspace = "1", monitor = "DP-2", persistent = true, default = true })
+hl.workspace_rule({ workspace = "2", monitor = "DP-2", persistent = true, })
+hl.workspace_rule({ workspace = "3", monitor = "DP-2", persistent = true })
+hl.workspace_rule({ workspace = "4", monitor = "DP-2", persistent = true })
+hl.workspace_rule({ workspace = "5", monitor = "DP-2", persistent = true })
 
+--------------------------
+---- VERTICAL MONITOR ----
+--------------------------
+
+hl.workspace_rule({ workspace = "6", monitor = "DP-1", persistent = true, layout_opts = { direction = "down" } })
+hl.workspace_rule({ workspace = "7", monitor = "DP-1", persistent = true, layout_opts = { direction = "down" } })
+hl.workspace_rule({ workspace = "8", monitor = "DP-1", persistent = true, layout_opts = { direction = "down" } })
+hl.workspace_rule({ workspace = "9", monitor = "DP-1", persistent = true, layout_opts = { direction = "down" } })
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -28,7 +37,30 @@ hl.env("XDG_CURRENT_DESKTOP",        "Hyprland")
 hl.env("GBM_BACKEND",                "nvidia-drm")
 hl.env("__GLX_VENDOR_LIBRARY_NAME",  "nvidia")
 hl.env("WLR_RENDERER_ALLOW_SOFTWARE","1")
-hl.env("AQ_DRM_DEVICES",             "/dev/dri/card0:/dev/dri/card2")
+
+-- hl.env does NOT shell-expand "$PATH" -- it sets it literally. An old line
+-- here once replaced PATH with a single real directory for every child
+-- process, silently killing every exec-once app on restart. Separately,
+-- SDDM's graphical login spawns start-hyprland directly -- it never sources
+-- .zshrc, so ~/.local/bin (added at .zshrc:67, where `skwd` lives) was never
+-- on PATH for Hyprland or anything it execs, even though it's fine inside
+-- any terminal you open (those spawn zsh, which sources .zshrc). This is
+-- why a keybind running a ~/.local/bin command did nothing while running it
+-- by hand in a terminal worked. Fix: explicitly prepend it here, read via
+-- os.getenv and concatenated in Lua (not shell-expanded). Guarded against
+-- re-running on every hyprctl reload / hot-reload-on-save, which would
+-- otherwise re-read the already-modified PATH and prepend again.
+local localBin = os.getenv("HOME") .. "/.local/bin"
+local basePath = os.getenv("PATH") or ""
+if not basePath:find(localBin, 1, true) then
+    hl.env("PATH", localBin .. ":" .. basePath)
+end
+
+--------------------
+--- LAPTOP ONLY ----
+--------------------
+
+--hl.env("AQ_DRM_DEVICES",             "/dev/dri/card0:/dev/dri/card2")
 
 
 -----------------
@@ -72,6 +104,9 @@ hl.config({
         force_default_wallpaper  = 0,
         disable_hyprland_logo    = true,
         disable_splash_rendering = true,
+        -- Native-Wayland Minecraft stops answering pings while a modpack loads,
+        -- which kept popping the "not responding" terminate/wait dialog.
+        enable_anr_dialog        = false,
     },
 
     ecosystem = {
@@ -81,7 +116,7 @@ hl.config({
     debug = {
         disable_logs = false,
     },
-})
+}) 
 
 -----------------
 ---- MODULES ----
@@ -91,4 +126,8 @@ require("animations")
 require("keybinds")
 require("windowrules")
 require("exec")
-require("hve")
+require("plugins")
+
+-- This loads crux-generated Hyprland colors.
+dofile(os.getenv("HOME") .. "/.config/hypr/crux/crux-colors.lua").apply_theme()
+

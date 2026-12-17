@@ -1,0 +1,11 @@
+# Written by crux from bin/theme-templates/cava-theme on every wallpaper change.
+# Use it with theme = 'crux' in the [color] section of ~/.config/cava/config.
+[color]
+foreground = '#ffb1bf'
+
+gradient = 1
+gradient_color_1 = '#753040'
+gradient_color_2 = '#ffb1bf'
+gradient_color_3 = '#93d4ba'
+
+horizontal_gradient = 0
